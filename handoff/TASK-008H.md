@@ -181,3 +181,64 @@ unchanged lockfile, because the workspace restore had dropped `node_modules`):
   task; TASK-008E/following-feed acceptance items stay outside this branch.
 - Nothing here authorizes a merge, a Production promotion, or work on other
   task branches.
+
+## 9. Documentation preflight (2026-11-30, Notion + GitHub)
+
+Run after the correction was pushed, to confirm the approved documents agree with
+what was implemented.
+
+### Notion
+
+- No standalone SYNERGY blueprint, architecture, security or media page exists in
+  the connected workspace ("Better Trade's Space"). A title search for `SYNERGY`
+  returns nothing.
+- The only SYNERGY material is a section **"SYNERGY — current project record"**
+  inside the page *"ChatGPT Collaboration Master Memory — Manhwa Beta & All
+  Projects"* (last edited 2026-11-26). It records: Nigeria-first social platform;
+  modular monolith; Neon PostgreSQL, Supabase Auth as identity authority,
+  Cloudinary as the initial media provider; navy/mint; `task/` + `handoff/` as the
+  working record; no GitHub Actions without approval; credentials only in secret
+  managers, never UI/source/bundles; no production changes or merges without
+  explicit approval.
+- That section contains **no TASK-008H-specific instruction** and no upload-signing
+  rule. Nothing in it contradicts the correction in §2. The read hit the tool's
+  size limit partway through, so later SYNERGY entries (after the TASK-006B
+  record) were not retrievable in this pass.
+
+### GitHub
+
+- `Mark56-mn/SYNERGY` is accessible (public, default `main`, admin permission on
+  the connection).
+- `AGENTS.md` on this branch is the SYNERGY Agent Operating Contract and matches
+  the contract already in force locally.
+- `handoff/TASK-008G.md` (9,305 bytes) and `handoff/TASK-008H.md` are both present
+  on the branch; the branch contains the full `task/` and `handoff/` series.
+- Remote tips verified with `git ls-remote`: `main` = `83cc6d3`, TASK-008G =
+  `d4d77d4` (unchanged), TASK-008H = `29ffeb8` (matches the local branch head).
+- No `.github/workflows` directory exists, consistent with "no GitHub Actions
+  unless approved".
+
+### Consistency findings (recorded, not resolved)
+
+1. **`main` is not actually protected.** The Notion record says "Keep `main`
+   protected and untouched", but GitHub reports branch protection for `main` as
+   `enabled: false` with no required status checks. This is an owner/GitHub
+   settings decision; nothing was changed here.
+2. **Notion's "active development branch" is stale.** It names
+   `chore/autonomous-foundation-v1`; work has since moved through
+   `task/TASK-007…` to `task/TASK-008D/G/H`, and `main` already contains the
+   TASK-008B/008C commits. The branch statement should be treated as historical.
+3. **ADR-0005 media boundary is only partly realised.** ADR-0005 (status
+   RECOMMENDED, not CONFIRMED) specifies a `MediaProvider` interface with a
+   Cloudinary adapter and a credential-free stub adapter. The code currently has a
+   `MEDIA_PROVIDER_ADAPTER` switch (`stub` | `cloudinary`) in `web/src/server/env.ts`
+   and direct `uploadImageToCloudinary` calls, with tests stubbing `fetch` rather
+   than an adapter. The seam exists as configuration, not as an interface plus
+   stub implementation.
+
+None of the three touches the signature correction: item 3 is about how the
+provider is selected, not how the request is signed, and items 1–2 are process and
+GitHub-settings matters. They need an owner decision and were deliberately left
+alone. No Notion page, branch other than TASK-008H, or repository setting was
+modified during this preflight.
+
