@@ -16,6 +16,7 @@
 - Rejected older Qwen coding model free endpoints as primary options because their NVIDIA catalog pages show free endpoints deprecated.
 - Confirmed NVIDIA API Catalog trial access is for evaluation, not production. A separate production-eligible endpoint is required.
 - Defined the live evaluation suite, pass criteria, credential handling and budget boundaries.
+- Identified paid partner routes listed by NVIDIA for the same model: CoreWeave and OpenRouter at $0.15 input / $0.47 output per million tokens; DeepInfra at $0.15 / $0.50; Baseten at $0.20 / $0.50. These are indicative listed rates, not a provider/account approval.
 
 ## Files
 
