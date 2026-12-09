@@ -27,6 +27,21 @@ Identify a model/API route that can support the SYNERGY coding agent's required 
 - This is the best candidate for a controlled quality/tool-use evaluation, not an approved production model. Its trial terms prevent using trial access or trial-generated content in production.
 - Its size does not establish that it is the cheapest or fastest choice; actual latency and token usage must be measured.
 
+### Production-capable partner routes to evaluate
+
+NVIDIA's current model page also lists paid partner endpoints for the same Nemotron 3.5 Super VL model:
+
+| Provider | Published input / output price per 1M tokens |
+|---|---:|
+| CoreWeave | $0.15 / $0.47 |
+| OpenRouter | $0.15 / $0.47 |
+| DeepInfra | $0.15 / $0.50 |
+| Baseten | $0.20 / $0.50 |
+
+These are provider-listed rates surfaced by NVIDIA's model page, not a guarantee of final account pricing, uptime, or production suitability. Each provider's own terms, billing controls, data handling, tool-call behavior and account availability must be checked before selection. A paid partner route is a more plausible production candidate than NVIDIA's trial endpoint, but still requires an owner-approved account and measured usage.
+
+At the listed CoreWeave/OpenRouter rate, a rough example of 10M input + 10M output tokens would cost about $6.20 before caching, taxes, fees or provider-specific billing details. Token usage is highly workload-dependent; enforce the $14 model-usage sub-budget in the agent rather than relying on this example.
+
 ### Candidate B — `nvidia/nemotron-3.5-bolt-e4b`
 
 - NVIDIA's model/API reference documents OpenAI-compatible Chat Completions and tool-call structures.
