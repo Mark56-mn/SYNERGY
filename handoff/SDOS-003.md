@@ -3,7 +3,7 @@
 **Status:** PARTIAL — documentation research complete; live account test BLOCKED
 **Branch:** `task/SDOS-003-nvidia-model-compatibility`
 **Base commit:** `6ef539fac9200b2589607bf03cac70d50c01e621`
-**Commit:** pending
+**Latest verified branch tip at handoff preparation:** `55effa714fa9a731246528eae7e18fdfd491b71d` (this handoff update will create the next commit)
 **Date:** 2026-12-09
 
 ## Scope completed
